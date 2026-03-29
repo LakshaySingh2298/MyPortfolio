@@ -1452,6 +1452,8 @@
       max-width: 820px;
       max-height: 88vh;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       position: relative;
       transform: translateY(28px) scale(.96);
       transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
@@ -2518,6 +2520,15 @@
     }
 
     /* ══ RESPONSIVE ═══════════════════════════════ */
+    @media (pointer: coarse) {
+      * {
+        cursor: auto !important;
+      }
+      #cd, #cr, #cl {
+        display: none !important;
+      }
+    }
+
     @media(max-width:900px) {
 
       .hwrap,
@@ -2542,89 +2553,52 @@
     }
 
     @media(max-width:768px) {
-      nav.main {
-        padding: 1rem 1.5rem
+      nav.main { padding: 1rem 1.5rem }
+      .nlinks { display: none }
+      .nbg { display: flex }
+      #home { 
+        padding: 0 1.2rem; 
+        min-height: auto; 
+        padding-top: 100px; 
+        padding-bottom: 50px; 
       }
-
-      .nlinks {
-        display: none
-      }
-
-      .nbg {
-        display: flex
-      }
-
-      #home {
-        padding: 0 1.5rem
-      }
-
-      section {
-        padding: 4rem 1.5rem
-      }
-
-      #skills,
-      #experience,
-      #contact {
-        padding: 4rem 1.5rem
-      }
-
-      h1 {
-        font-size: 2.6rem
-      }
-
-      .skb {
-        grid-template-columns: 1fr 1fr
-      }
-
-      .skt.xw,
-      .skt.w {
-        grid-column: span 2
-      }
-
-      .edsteps {
-        flex-direction: column;
-        gap: 2rem
-      }
-
-      .edsteps::before {
-        display: none
-      }
-
-      .eds {
-        padding-top: 0;
-        padding-left: 2.5rem;
-        padding-right: 0
-      }
-
-      .edd {
-        top: 0;
-        left: 0
-      }
-
-      .csts {
-        flex-direction: column
-      }
-
-      .ftin {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        padding: 2rem 1.5rem 1.5rem
-      }
-
-      .fbot {
-        flex-direction: column;
-        gap: .6rem;
-        padding: 1rem 1.5rem
-      }
-
-      .xmid {
-        grid-template-columns: 1fr
-      }
-
-      .xbl {
-        border-right: none;
-        border-bottom: 1px solid var(--border)
-      }
+      .hwrap { padding-top: 2rem; gap: 2.5rem; }
+      section { padding: 4rem 1.2rem }
+      #skills, #experience, #contact { padding: 4rem 1.2rem }
+      h1 { font-size: 2.5rem }
+      .hdesc { font-size: 0.9rem; }
+      .stn { font-size: 1.6rem; }
+      
+      .skb { grid-template-columns: 1fr; }
+      .skt, .skt.xw, .skt.w { grid-column: span 1; padding: 1.5rem; }
+      
+      .edsteps { flex-direction: column; gap: 2rem }
+      .edsteps::before { display: none }
+      .eds { padding-top: 0; padding-left: 2.2rem; padding-right: 0 }
+      .edd { top: 0; left: 0 }
+      
+      .csts { flex-direction: column }
+      
+      .ftin { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 1.5rem 1.5rem }
+      .fbot { flex-direction: column; gap: .6rem; padding: 1rem 1.5rem }
+      
+      .xmid { grid-template-columns: 1fr }
+      .xbl { border-right: none; border-bottom: 1px solid var(--border); padding: 1.5rem 1.2rem; }
+      .xsl { padding: 1.5rem 1.2rem; }
+      .xach { padding: 1.2rem; }
+      .xtop { padding: 1.5rem 1.2rem; }
+      
+      .pc { width: 280px; padding: 1.5rem; }
+      
+      .mhd { padding: 1.5rem 1.2rem; }
+      .mbody { padding: 1.5rem 1.2rem; }
+      .mbl { padding: 1.2rem; }
+      .mm { padding: 1rem 0.5rem; }
+      .mv { font-size: 1.2rem; }
+      
+      .tbody { padding: 1.2rem 1.2rem; overflow-x: auto; }
+      .cterm { word-break: break-all; }
+      .sr { padding: 1rem; }
     }
   </style>
 </head>
@@ -3437,15 +3411,10 @@
       const dotsEl = [...document.querySelectorAll('.cdot')];
       const N = origCards.length; // 3
       const GAP = 28;
-      const CARD_W = 320;
+      let CARD_W = window.innerWidth <= 768 ? 280 : 320;
       const SPEED = 2.5;
       let paused = false;
 
-      // We need 4 sets so that at any scroll position in [setW, 2*setW),
-      // the visible viewport (up to ~1440px wide) always has content on both sides.
-      // setW = 3 * (320+28) = 1044px. Viewport can be up to 1440px.
-      // With 4 sets: track = 4*1044 = 4176px.
-      // Working range [setW=1044, 2*setW=2088): left buffer=1044px, right buffer=2088px — both > 1440 ✓
       const TOTAL_SETS = 4;
       const allCards = [...origCards];
       origCards.forEach((c, i) => c.addEventListener('click', () => openM(i)));
@@ -3460,12 +3429,21 @@
         });
       }
 
-      const unit = CARD_W + GAP; // 348
-      const setW = unit * N;     // 1044 — the period of one repeating set
+      let unit = CARD_W + GAP; // 348
+      let setW = unit * N;     // 1044 — the period of one repeating set
       track.style.gap = GAP + 'px';
 
       // Start at setW so we have one full set of buffer on the left
       let offset = setW;
+
+      window.addEventListener('resize', () => {
+        let new_CARD_W = window.innerWidth <= 768 ? 280 : 320;
+        if (new_CARD_W !== CARD_W) {
+          CARD_W = new_CARD_W;
+          unit = CARD_W + GAP;
+          setW = unit * N;
+        }
+      });
 
       function highlight() {
         const wrapRect = wrap.getBoundingClientRect();
