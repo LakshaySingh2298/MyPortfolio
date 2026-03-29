@@ -1,0 +1,3577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lakshay Singh Bhadoriya – Data Analyst</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Cinzel:wght@700;900&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --surface: #111318;
+      --card: #161920;
+      --border: #1e2330;
+      --accent: #e8a94d;
+      --accent2: #4d9de8;
+      --text: #e8eaf0;
+      --muted: #7a8098;
+      --dim: #3a3f52;
+      --green: #4dcba8
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden
+    }
+
+    * {
+      cursor: none !important
+    }
+
+    /* CURSOR */
+    #cd,
+    #cr,
+    #cl {
+      position: fixed;
+      pointer-events: none;
+      top: -200px;
+      left: -200px
+    }
+
+    #cd {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      z-index: 999999;
+      transform: translate(-50%, -50%);
+      transition: width .15s, height .15s, background .2s, transform .1s, opacity .2s
+    }
+
+    #cr {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid rgba(232, 169, 77, .5);
+      border-radius: 50%;
+      z-index: 999998;
+      transform: translate(-50%, -50%);
+      transition: width .35s cubic-bezier(.25, .46, .45, .94), height .35s cubic-bezier(.25, .46, .45, .94), border-color .3s, background .3s
+    }
+
+    #cl {
+      z-index: 999999;
+      background: var(--accent);
+      color: #0a0c10;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: .22rem .55rem;
+      border-radius: 4px;
+      transform: translate(-50%, -220%);
+      opacity: 0;
+      transition: opacity .2s;
+      white-space: nowrap;
+      text-transform: uppercase
+    }
+
+    body.ch #cr {
+      width: 52px;
+      height: 52px;
+      border-color: rgba(232, 169, 77, .8);
+      background: rgba(232, 169, 77, .05)
+    }
+
+    body.cl #cr {
+      width: 60px;
+      height: 60px;
+      border-color: rgba(77, 157, 232, .8);
+      background: rgba(77, 157, 232, .05)
+    }
+
+    body.cl #cd {
+      background: var(--accent2)
+    }
+
+    body.cs #cl {
+      opacity: 1
+    }
+
+    /* SCROLL BAR */
+    #sb {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      z-index: 99999;
+      box-shadow: 0 0 8px rgba(232, 169, 77, .5);
+      transition: width .1s linear
+    }
+
+    /* BACK TO TOP */
+    #bt {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 42px;
+      height: 42px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--muted);
+      text-decoration: none;
+      z-index: 9000;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity .3s, transform .3s, border-color .25s, color .25s, box-shadow .25s
+    }
+
+    #bt.s {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto
+    }
+
+    #bt:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 0 18px rgba(232, 169, 77, .2)
+    }
+
+    /* NOISE */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 99990;
+      opacity: .25
+    }
+
+    /* NAV */
+    nav.main {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 3rem;
+      background: rgba(10, 12, 16, .88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .nlogo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      transition: letter-spacing .4s, text-shadow .4s
+    }
+
+    .nlogo:hover {
+      letter-spacing: 7px;
+      text-shadow: 0 0 24px rgba(232, 169, 77, .6)
+    }
+
+    .nlinks {
+      display: flex;
+      gap: 2rem;
+      list-style: none
+    }
+
+    .nlinks a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      transition: color .25s;
+      position: relative
+    }
+
+    .nlinks a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width .3s
+    }
+
+    .nlinks a:hover {
+      color: var(--accent)
+    }
+
+    .nlinks a:hover::after {
+      width: 100%
+    }
+
+    .nbg {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 6px;
+      background: none;
+      border: none
+    }
+
+    .nbg span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--muted);
+      border-radius: 2px;
+      transition: all .3s
+    }
+
+    .nbg.o span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+      background: var(--accent)
+    }
+
+    .nbg.o span:nth-child(2) {
+      opacity: 0
+    }
+
+    .nbg.o span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+      background: var(--accent)
+    }
+
+    .ndw {
+      display: none;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      background: rgba(10, 12, 16, .97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      z-index: 8999;
+      flex-direction: column;
+      gap: 1.2rem
+    }
+
+    .ndw.o {
+      display: flex
+    }
+
+    .ndw a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color .25s
+    }
+
+    .ndw a:hover {
+      color: var(--accent)
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto
+    }
+
+    .slbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .85rem;
+      color: var(--accent);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: .5rem;
+      display: inline-block;
+      transition: letter-spacing .3s
+    }
+
+    .slbl:hover {
+      letter-spacing: 4px
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      color: var(--text);
+      display: inline-block;
+      position: relative;
+      transition: color .3s
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      transition: width .5s
+    }
+
+    h2:hover {
+      color: var(--accent)
+    }
+
+    h2:hover::after {
+      width: 100%
+    }
+
+    .div {
+      width: 48px;
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: 2.5rem
+    }
+
+    .sep {
+      display: block;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border) 20%, rgba(232, 169, 77, .28) 50%, var(--border) 80%, transparent);
+      position: relative;
+      margin: 0
+    }
+
+    .sep::after {
+      content: '◆';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: .45rem;
+      color: var(--accent);
+      background: var(--bg);
+      padding: 0 .7rem
+    }
+
+    .sep.dk::after {
+      background: var(--surface)
+    }
+
+    /* KEYFRAMES */
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .5;
+        transform: scale(.7)
+      }
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
+
+    @keyframes fup {
+      from {
+        opacity: 0;
+        transform: translateY(30px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes chip {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-4px)
+      }
+    }
+
+    @keyframes orb {
+      0% {
+        transform: translate(0, 0);
+        opacity: 0
+      }
+
+      10% {
+        opacity: .8
+      }
+
+      90% {
+        opacity: .8
+      }
+
+      100% {
+        transform: translate(var(--tx), var(--ty));
+        opacity: 0
+      }
+    }
+
+    @keyframes g1 {
+
+      0%,
+      100% {
+        clip-path: inset(0 0 95% 0);
+        transform: translate(-3px, 0)
+      }
+
+      50% {
+        clip-path: inset(30% 0 50% 0);
+        transform: translate(3px, 0)
+      }
+    }
+
+    @keyframes g2 {
+
+      0%,
+      100% {
+        clip-path: inset(60% 0 20% 0);
+        transform: translate(3px, 0)
+      }
+
+      50% {
+        clip-path: inset(10% 0 80% 0);
+        transform: translate(-3px, 0)
+      }
+    }
+
+    /* FADE-IN */
+    .fi {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease
+    }
+
+    .fi.in {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    /* ══ HERO ══════════════════════════════════════ */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 0 5rem;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hgrid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(232, 169, 77, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 169, 77, .04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)
+    }
+
+    .hg1 {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 169, 77, .08), transparent 70%);
+      top: 50%;
+      left: 55%;
+      transform: translate(-50%, -50%);
+      pointer-events: none
+    }
+
+    .hg2 {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(77, 157, 232, .06), transparent 70%);
+      top: 20%;
+      left: 10%;
+      pointer-events: none
+    }
+
+    .horb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: orb linear infinite
+    }
+
+    .hwrap {
+      position: relative;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+      padding-top: 5rem
+    }
+
+    .hcont {
+      max-width: 600px;
+      animation: fup .9s ease both
+    }
+
+    .htag {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(232, 169, 77, .08);
+      border: 1px solid rgba(232, 169, 77, .22);
+      border-radius: 100px;
+      padding: .35rem 1rem;
+      font-size: .73rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.6rem;
+      transition: background .3s, border-color .3s, transform .3s, box-shadow .3s
+    }
+
+    .htag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease infinite
+    }
+
+    .htag:hover {
+      background: rgba(232, 169, 77, .16);
+      border-color: rgba(232, 169, 77, .5);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(232, 169, 77, .15)
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6.5vw, 5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin-bottom: .4rem;
+      color: var(--text);
+      position: relative;
+      width: max-content;
+      max-width: 100%
+    }
+
+    h1:hover::before,
+    h1:hover::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      background: inherit
+    }
+
+    h1:hover::before {
+      animation: g1 .4s steps(1) infinite;
+      color: var(--accent2);
+      opacity: .6
+    }
+
+    h1:hover::after {
+      animation: g2 .4s steps(1) infinite;
+      color: var(--green);
+      opacity: .4
+    }
+
+    .aname {
+      background: linear-gradient(135deg, #f0bc6a, var(--accent), #d4923a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      transition: filter .3s
+    }
+
+    .aname:hover {
+      filter: brightness(1.2) drop-shadow(0 0 18px rgba(232, 169, 77, .5))
+    }
+
+    .hrole {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .93rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+      letter-spacing: .5px;
+      min-height: 1.6em
+    }
+
+    .twp {
+      color: var(--accent)
+    }
+
+    .twt {
+      color: var(--accent2)
+    }
+
+    .twc {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--accent2);
+      vertical-align: text-bottom;
+      margin-left: 2px;
+      animation: blink 1s step-end infinite
+    }
+
+    .hdesc {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+      transition: color .3s
+    }
+
+    .hdesc:hover {
+      color: var(--text)
+    }
+
+    .hchips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: 1.8rem
+    }
+
+    .hchip {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: .26rem .8rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      color: var(--muted);
+      animation: chip 4s ease-in-out infinite;
+      transition: border-color .3s, color .3s, background .3s
+    }
+
+    .hchip:nth-child(2) {
+      animation-delay: .5s
+    }
+
+    .hchip:nth-child(3) {
+      animation-delay: 1s
+    }
+
+    .hchip:nth-child(4) {
+      animation-delay: 1.5s
+    }
+
+    .hchip:nth-child(5) {
+      animation-delay: 2s
+    }
+
+    .hchip:nth-child(6) {
+      animation-delay: .8s
+    }
+
+    .hchip:hover {
+      border-color: rgba(232, 169, 77, .35);
+      color: var(--accent);
+      background: rgba(232, 169, 77, .06)
+    }
+
+    .cdot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: .7
+    }
+
+    .hstats {
+      display: flex;
+      gap: 2.2rem;
+      margin-bottom: 2.2rem;
+      flex-wrap: wrap
+    }
+
+    .stn {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      display: inline-block;
+      transition: transform .3s, text-shadow .3s
+    }
+
+    .stn:hover {
+      transform: scale(1.12);
+      text-shadow: 0 0 22px rgba(232, 169, 77, .6)
+    }
+
+    .stl {
+      font-size: .7rem;
+      color: var(--muted);
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-top: .2rem
+    }
+
+    .hacts {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .8rem 1.8rem;
+      border-radius: 6px;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .5px;
+      text-decoration: none;
+      transition: all .25s;
+      border: none;
+      position: relative;
+      overflow: hidden
+    }
+
+    .btn-p {
+      background: var(--accent);
+      color: #0a0c10
+    }
+
+    .btn-p::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .18), transparent);
+      opacity: 0;
+      transition: opacity .25s
+    }
+
+    .btn-p:hover {
+      background: #f0bc6a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(232, 169, 77, .3)
+    }
+
+    .btn-p:hover::after {
+      opacity: 1
+    }
+
+    .btn-o {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border)
+    }
+
+    .btn-o:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px)
+    }
+
+    /* HERO IMAGE */
+    .hip {
+      position: relative;
+      width: 300px;
+      flex-shrink: 0;
+      animation: fup 1.1s .2s ease both
+    }
+
+    .hiw {
+      position: relative;
+      width: 280px;
+      height: 340px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .5)
+    }
+
+    .hiw:hover .hlens {
+      opacity: 1
+    }
+
+    .hiph {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: linear-gradient(135deg, var(--card), #1a1d26);
+      color: var(--dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: 1px;
+      text-align: center
+    }
+
+    .hiph em {
+      font-size: 2.5rem;
+      opacity: .3;
+      font-style: normal
+    }
+
+    .hiph span {
+      line-height: 1.6;
+      opacity: .6
+    }
+
+    .hlens {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 2px solid rgba(232, 169, 77, .6);
+      overflow: hidden;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      box-shadow: 0 0 0 2000px rgba(10, 12, 16, .6);
+      z-index: 2;
+      transition: opacity .25s
+    }
+
+    .hlens .hi2ph {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(232, 169, 77, .2), rgba(77, 157, 232, .2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .58rem;
+      text-align: center;
+      padding: .3rem
+    }
+
+    .hring {
+      position: absolute;
+      inset: -10px;
+      border: 1px dashed rgba(232, 169, 77, .2);
+      border-radius: 28px;
+      pointer-events: none;
+      animation: pulse 3s ease infinite
+    }
+
+    .hbadge {
+      position: absolute;
+      bottom: -12px;
+      right: -12px;
+      background: var(--accent);
+      color: #0a0c10;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .8px;
+      padding: .45rem .9rem;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(232, 169, 77, .35);
+      white-space: nowrap
+    }
+
+    /* ══ ABOUT ══════════════════════════════════════ */
+    .agrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start
+    }
+
+    .atxt p {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+      line-height: 1.85
+    }
+
+    .atxt p strong {
+      color: var(--text);
+      transition: color .3s
+    }
+
+    .atxt p strong:hover {
+      color: var(--accent)
+    }
+
+    .astats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card)
+    }
+
+    .abc {
+      padding: 2rem 1.8rem;
+      position: relative;
+      transition: background .3s
+    }
+
+    .abc:hover {
+      background: rgba(232, 169, 77, .04)
+    }
+
+    .abc:nth-child(1),
+    .abc:nth-child(2) {
+      border-bottom: 1px solid var(--border)
+    }
+
+    .abc:nth-child(1),
+    .abc:nth-child(3) {
+      border-right: 1px solid var(--border)
+    }
+
+    .abig {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      line-height: 1;
+      transition: transform .3s, text-shadow .3s
+    }
+
+    .abc:hover .abig {
+      transform: scale(1.06);
+      text-shadow: 0 0 22px rgba(232, 169, 77, .4)
+    }
+
+    .asub {
+      font-size: .74rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: .4rem
+    }
+
+    .acor {
+      position: absolute;
+      top: .8rem;
+      right: 1rem;
+      font-size: .72rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--dim);
+      letter-spacing: 1px;
+      text-transform: uppercase
+    }
+
+    /* ══ SKILLS ════════════════════════════════════ */
+    #skills {
+      background: var(--surface);
+      max-width: 100%;
+      padding: 6rem 3rem
+    }
+
+    #skills .inner {
+      max-width: 1100px;
+      margin: 0 auto
+    }
+
+    .skb {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: .9rem
+    }
+
+    .skt {
+      grid-column: span 2
+    }
+
+    .skt.w {
+      grid-column: span 3
+    }
+
+    .skt.xw {
+      grid-column: span 4
+    }
+
+    .skt {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 130px
+    }
+
+    .skt::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at bottom right, rgba(232, 169, 77, .06), transparent 65%);
+      opacity: 0;
+      transition: opacity .35s
+    }
+
+    .skt:hover {
+      border-color: rgba(232, 169, 77, .35);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .35)
+    }
+
+    .skt:hover::before {
+      opacity: 1
+    }
+
+    .skt.at {
+      background: linear-gradient(135deg, rgba(232, 169, 77, .12), rgba(232, 169, 77, .04));
+      border-color: rgba(232, 169, 77, .25)
+    }
+
+    .skt.bt {
+      background: linear-gradient(135deg, rgba(77, 157, 232, .08), transparent);
+      border-color: rgba(77, 157, 232, .2)
+    }
+
+    .skt.gt {
+      background: linear-gradient(135deg, rgba(77, 203, 168, .08), transparent);
+      border-color: rgba(77, 203, 168, .2)
+    }
+
+    .skn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text)
+    }
+
+    .skt.at .skn {
+      color: var(--accent);
+      font-size: 1.1rem
+    }
+
+    .skt:hover .skn {
+      color: var(--accent)
+    }
+
+    .skd {
+      font-size: .76rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: .5rem;
+      flex: 1
+    }
+
+    .skg {
+      display: inline-block;
+      margin-top: .8rem;
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: .2rem .55rem;
+      border-radius: 3px;
+      align-self: flex-start;
+      transition: transform .3s
+    }
+
+    .skt:hover .skg {
+      transform: translateX(3px)
+    }
+
+    .skg.g {
+      background: rgba(232, 169, 77, .15);
+      color: var(--accent)
+    }
+
+    .skg.b {
+      background: rgba(77, 157, 232, .15);
+      color: var(--accent2)
+    }
+
+    .skg.gr {
+      background: rgba(77, 203, 168, .15);
+      color: var(--green)
+    }
+
+    .ske {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.2rem;
+      width: 40px;
+      height: 40px;
+      opacity: .2;
+      transition: opacity .35s, transform .35s;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .ske img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: grayscale(20%);
+      transition: filter .35s
+    }
+
+    .skt:hover .ske {
+      opacity: .75;
+      transform: scale(1.12)
+    }
+
+    .skt:hover .ske img {
+      filter: grayscale(0%)
+    }
+
+    .ske-svg {
+      font-size: 1.5rem
+    }
+
+    /* ══ PROJECTS — CONTINUOUS SCROLL CAROUSEL ════════ */
+    #projects {
+      max-width: 100%;
+      padding: 6rem 0
+    }
+
+    .phead {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem 2rem
+    }
+
+    .phint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .63rem;
+      color: var(--dim);
+      letter-spacing: 1.2px;
+      margin-top: .3rem
+    }
+
+    .cwrap {
+      position: relative;
+      overflow: hidden;
+      padding: 3rem 0 3.5rem;
+      mask-image: linear-gradient(90deg, transparent 0%, black 16%, black 84%, transparent 100%)
+    }
+
+    .ctrack {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      will-change: transform;
+      position: relative
+    }
+
+    /* card — fixed width so exactly 3 fit in view (center+two sides) */
+    .pc {
+      flex-shrink: 0;
+      width: 320px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: transform .45s cubic-bezier(.4, 0, .2, 1), box-shadow .45s, border-color .35s, opacity .45s;
+      transform: scale(.78);
+      opacity: .45;
+      min-height: 310px
+    }
+
+    .pc.ctr {
+      transform: scale(1.08) !important;
+      opacity: 1 !important;
+      border-color: rgba(232, 169, 77, .4);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, .6), 0 0 0 1px rgba(232, 169, 77, .12), 0 0 40px rgba(232, 169, 77, .08);
+      z-index: 2
+    }
+
+    /* Hover scale for non-center cards */
+    .pc:not(.ctr):hover {
+      transform: scale(0.93) !important;
+      opacity: .9 !important;
+      border-color: rgba(232, 169, 77, .25);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+      z-index: 1
+    }
+
+    .pc::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity .4s
+    }
+
+    .pc.ctr::before {
+      opacity: 1
+    }
+
+    .pc-glow {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 169, 77, .12), transparent 70%);
+      bottom: -40px;
+      right: -40px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .4s
+    }
+
+    .pc:hover .pc-glow,
+    .pc.ctr .pc-glow {
+      opacity: 1
+    }
+
+    .pnum {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase
+    }
+
+    .ptit {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3
+    }
+
+    .ptags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem
+    }
+
+    .ptag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .58rem;
+      padding: .18rem .55rem;
+      border-radius: 3px;
+      background: rgba(232, 169, 77, .08);
+      border: 1px solid rgba(232, 169, 77, .18);
+      color: var(--accent)
+    }
+
+    .pdesc {
+      font-size: .8rem;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    .pmet {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-top: auto
+    }
+
+    .pcta {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .6rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .3s, transform .3s
+    }
+
+    .pcta::after {
+      content: '→'
+    }
+
+    .pc.ctr .pcta,
+    .pc:hover .pcta {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    /* controls */
+    .cctrl {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 3rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .cbtns {
+      display: flex;
+      gap: .7rem
+    }
+
+    .cbtn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all .25s
+    }
+
+    .cbtn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: scale(1.1);
+      box-shadow: 0 0 16px rgba(232, 169, 77, .2)
+    }
+
+    .cdots {
+      display: flex;
+      gap: .5rem;
+      align-items: center
+    }
+
+    .cdot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dim);
+      transition: background .3s, transform .3s
+    }
+
+    .cdot.on {
+      background: var(--accent);
+      transform: scale(1.4)
+    }
+
+    /* ══ MODAL ══════════════════════════════════════ */
+    .mover {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, .9);
+      backdrop-filter: blur(16px);
+      z-index: 99000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s
+    }
+
+    .mover.o {
+      opacity: 1;
+      pointer-events: all
+    }
+
+    .mbox {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(28px) scale(.96);
+      transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+      scrollbar-width: thin;
+      scrollbar-color: var(--dim) transparent
+    }
+
+    .mover.o .mbox {
+      transform: translateY(0) scale(1)
+    }
+
+    .mbox::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--green));
+      border-radius: 20px 20px 0 0
+    }
+
+    .mhd {
+      padding: 2.2rem 2.6rem 1.8rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(17, 19, 24, .94);
+      backdrop-filter: blur(12px);
+      border-radius: 20px 20px 0 0
+    }
+
+    .mclose {
+      position: absolute;
+      top: 1.3rem;
+      right: 1.5rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all .25s
+    }
+
+    .mclose:hover {
+      background: rgba(232, 169, 77, .1);
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    .mnum {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: .4rem
+    }
+
+    .mtit {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 1rem
+    }
+
+    .mtools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem
+    }
+
+    .mb {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .66rem;
+      padding: .26rem .72rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--border);
+      color: var(--muted)
+    }
+
+    .mbody {
+      padding: 2rem 2.6rem
+    }
+
+    .mmets {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1.8rem
+    }
+
+    .mm {
+      flex: 1;
+      padding: 1.2rem 1.4rem;
+      border-right: 1px solid var(--border);
+      background: rgba(232, 169, 77, .03);
+      transition: background .25s;
+      text-align: center
+    }
+
+    .mm:last-child {
+      border-right: none
+    }
+
+    .mm:hover {
+      background: rgba(232, 169, 77, .07)
+    }
+
+    .mv {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      line-height: 1
+    }
+
+    .ml {
+      font-size: .63rem;
+      color: var(--muted);
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-top: .3rem;
+      display: block
+    }
+
+    .mgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem
+    }
+
+    .mbl {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      transition: border-color .25s, background .25s
+    }
+
+    .mbl:hover {
+      border-color: rgba(232, 169, 77, .2);
+      background: rgba(232, 169, 77, .02)
+    }
+
+    .mblbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: .55rem;
+      display: flex;
+      align-items: center;
+      gap: .4rem
+    }
+
+    .mblbl::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent)
+    }
+
+    .mbtxt {
+      font-size: .87rem;
+      color: var(--muted);
+      line-height: 1.8
+    }
+
+    .mss {
+      border: 1px dashed var(--dim);
+      border-radius: 10px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .73rem;
+      background: rgba(255, 255, 255, .01);
+      transition: border-color .3s, color .3s
+    }
+
+    .mss:hover {
+      border-color: rgba(232, 169, 77, .3);
+      color: var(--accent)
+    }
+
+    .mc {
+      display: none
+    }
+
+    .mc.a {
+      display: block
+    }
+
+    /* ══ RESUME MODAL ═══════════════════════════════ */
+    #rmod {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, .92);
+      backdrop-filter: blur(18px);
+      z-index: 99100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s
+    }
+
+    #rmod.o {
+      opacity: 1;
+      pointer-events: all
+    }
+
+    .rbox {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 860px;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(30px) scale(.96);
+      transition: transform .4s cubic-bezier(.34, 1.56, .64, 1)
+    }
+
+    #rmod.o .rbox {
+      transform: translateY(0) scale(1)
+    }
+
+    .rbox::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--green));
+      border-radius: 20px 20px 0 0;
+      pointer-events: none
+    }
+
+    .rhd {
+      padding: 1.1rem 1.6rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(17, 19, 24, .96);
+      backdrop-filter: blur(12px);
+      flex-shrink: 0;
+      gap: 1rem
+    }
+
+    .rhd-left {
+      display: flex;
+      align-items: center;
+      gap: .8rem
+    }
+
+    .rnum {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase
+    }
+
+    .rtit {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text)
+    }
+
+    .rhd-right {
+      display: flex;
+      align-items: center;
+      gap: .7rem
+    }
+
+    .rdl {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: var(--accent);
+      color: #0a0c10;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .8px;
+      padding: .55rem 1.2rem;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background .25s, transform .25s, box-shadow .25s;
+      white-space: nowrap
+    }
+
+    .rdl:hover {
+      background: #f0bc6a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(232, 169, 77, .35)
+    }
+
+    .rcl {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: all .25s
+    }
+
+    .rcl:hover {
+      background: rgba(232, 169, 77, .1);
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    .rifr {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #1a1d24
+    }
+
+    /* ══ EXPERIENCE ════════════════════════════════ */
+    #experience {
+      background: var(--surface);
+      max-width: 100%;
+      padding: 6rem 3rem
+    }
+
+    #experience .inner {
+      max-width: 1100px;
+      margin: 0 auto
+    }
+
+    .xcard {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      transition: border-color .3s, box-shadow .3s
+    }
+
+    .xcard:hover {
+      border-color: rgba(232, 169, 77, .3);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .4)
+    }
+
+    .xcard::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--green))
+    }
+
+    .xtop {
+      padding: 2.2rem 2.6rem 1.8rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(232, 169, 77, .04), transparent 50%)
+    }
+
+    .xbdg {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(77, 203, 168, .1);
+      border: 1px solid rgba(77, 203, 168, .25);
+      border-radius: 100px;
+      padding: .26rem .85rem;
+      font-size: .63rem;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: .8rem
+    }
+
+    .xbdg::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s ease infinite
+    }
+
+    .xrole {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: .3rem;
+      transition: color .3s
+    }
+
+    .xcard:hover .xrole {
+      color: var(--accent)
+    }
+
+    .xco {
+      font-size: .88rem;
+      color: var(--muted)
+    }
+
+    .xco strong {
+      color: var(--text)
+    }
+
+    .xdb {
+      text-align: right;
+      flex-shrink: 0
+    }
+
+    .xdt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .73rem;
+      color: var(--accent);
+      letter-spacing: .8px;
+      display: block;
+      margin-bottom: .35rem
+    }
+
+    .xdr {
+      font-size: .68rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: .18rem .5rem;
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .xmid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr
+    }
+
+    .xbl {
+      padding: 1.8rem 2.4rem;
+      border-right: 1px solid var(--border)
+    }
+
+    .xsl {
+      padding: 1.8rem 2.4rem
+    }
+
+    .xcl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .6rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: .9rem
+    }
+
+    .xul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .7rem
+    }
+
+    .xul li {
+      display: flex;
+      gap: .8rem;
+      font-size: .86rem;
+      color: var(--muted);
+      line-height: 1.65;
+      transition: color .25s, transform .25s;
+      border-radius: 4px;
+      padding: .18rem .3rem;
+      margin-left: -.3rem
+    }
+
+    .xul li:hover {
+      color: var(--text);
+      transform: translateX(5px);
+      background: rgba(232, 169, 77, .03)
+    }
+
+    .xul li::before {
+      content: '→';
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: .05rem
+    }
+
+    .xtags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: .1rem
+    }
+
+    .xtag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .63rem;
+      padding: .28rem .65rem;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: background .25s, border-color .25s, color .25s, transform .2s
+    }
+
+    .xtag:hover {
+      background: rgba(232, 169, 77, .1);
+      border-color: rgba(232, 169, 77, .3);
+      color: var(--accent);
+      transform: translateY(-2px)
+    }
+
+    .xach {
+      padding: 1.2rem 2.4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 2rem;
+      background: rgba(232, 169, 77, .02);
+      flex-wrap: wrap
+    }
+
+    .xa {
+      display: flex;
+      align-items: center;
+      gap: .55rem
+    }
+
+    .xai {
+      font-size: 1rem;
+      opacity: .7
+    }
+
+    .xat {
+      font-size: .77rem;
+      color: var(--muted)
+    }
+
+    .xat strong {
+      color: var(--accent)
+    }
+
+    /* ══ EDUCATION ════════════════════════════════ */
+    .edsteps {
+      display: flex;
+      position: relative;
+      margin-top: 1rem
+    }
+
+    .edsteps::before {
+      content: '';
+      position: absolute;
+      top: 26px;
+      left: 8px;
+      right: 8px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), rgba(232, 169, 77, .3), rgba(232, 169, 77, .1));
+      z-index: 0
+    }
+
+    .eds {
+      flex: 1;
+      position: relative;
+      padding-top: 3.8rem;
+      padding-right: 2.5rem;
+      transition: all .25s
+    }
+
+    .eds:last-child {
+      padding-right: 0
+    }
+
+    .edd {
+      position: absolute;
+      top: 16px;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--bg);
+      z-index: 1;
+      transition: background .25s, box-shadow .25s
+    }
+
+    .eds:hover .edd {
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(232, 169, 77, .5)
+    }
+
+    .edyr {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .6rem;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: .45rem
+    }
+
+    .edtt {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: .3rem;
+      transition: color .25s
+    }
+
+    .eds:hover .edtt {
+      color: var(--accent)
+    }
+
+    .edsc {
+      font-size: .76rem;
+      color: var(--muted);
+      margin-bottom: .55rem;
+      line-height: 1.4
+    }
+
+    .edgr {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .95rem;
+      color: var(--accent);
+      font-weight: 600
+    }
+
+    .csts {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap
+    }
+
+    .cst {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      padding: 1.8rem 1.8rem 2.4rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: all .3s;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem
+    }
+
+    .cst::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: repeating-linear-gradient(to bottom, var(--accent) 0px, var(--accent) 6px, transparent 6px, transparent 12px);
+      opacity: .35;
+      transition: opacity .3s
+    }
+
+    .cst::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 26px 26px 0;
+      border-color: transparent var(--bg) transparent transparent;
+      transition: border-width .3s
+    }
+
+    .cst:hover {
+      border-color: rgba(232, 169, 77, .3);
+      transform: translateY(-5px) rotate(-.4deg);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .45)
+    }
+
+    .cst:hover::before {
+      opacity: .7
+    }
+
+    .cst:hover::after {
+      border-width: 0 18px 18px 0
+    }
+
+    .cico {
+      font-size: 1.7rem;
+      line-height: 1
+    }
+
+    .cnm {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+      transition: color .25s
+    }
+
+    .cst:hover .cnm {
+      color: var(--accent)
+    }
+
+    .cis {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .62rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase
+    }
+
+    .csl {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.2rem;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(232, 169, 77, .2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .6rem;
+      color: var(--dim);
+      transition: border-color .3s, color .3s
+    }
+
+    .cst:hover .csl {
+      border-color: rgba(232, 169, 77, .5);
+      color: var(--accent)
+    }
+
+    /* ══ CONTACT ════════════════════════════════════ */
+    #contact {
+      background: var(--surface);
+      max-width: 100%;
+      padding: 6rem 3rem
+    }
+
+    #contact .inner {
+      max-width: 1100px;
+      margin: 0 auto
+    }
+
+    .cgrid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 3rem;
+      align-items: start
+    }
+
+    .cterm {
+      background: #0e1117;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .tbar {
+      background: #161920;
+      padding: .7rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .td {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%
+    }
+
+    .tr {
+      background: #ff5f57
+    }
+
+    .ty {
+      background: #febc2e
+    }
+
+    .tg {
+      background: #28c840
+    }
+
+    .ttl {
+      margin-left: auto;
+      font-size: .63rem;
+      color: var(--dim);
+      letter-spacing: 1px
+    }
+
+    .tbody {
+      padding: 1.6rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem
+    }
+
+    .tl {
+      font-size: .78rem;
+      line-height: 1.6;
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap
+    }
+
+    .tp {
+      color: var(--accent)
+    }
+
+    .tc {
+      color: var(--accent2)
+    }
+
+    .to {
+      color: var(--muted)
+    }
+
+    .tv {
+      color: var(--green)
+    }
+
+    .ts {
+      color: #e8a94d
+    }
+
+    .tk {
+      color: var(--accent2)
+    }
+
+    .tcur {
+      display: inline-block;
+      width: 8px;
+      height: 1em;
+      background: var(--accent);
+      vertical-align: text-bottom;
+      animation: blink 1.1s step-end infinite;
+      margin-left: 2px
+    }
+
+    .csoc {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--card)
+    }
+
+    .sr {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.3rem 1.8rem;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: background .3s
+    }
+
+    .sr:last-child {
+      border-bottom: none
+    }
+
+    .sr::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(232, 169, 77, .06), transparent 60%);
+      opacity: 0;
+      transition: opacity .3s
+    }
+
+    .sr:hover {
+      background: rgba(255, 255, 255, .02)
+    }
+
+    .sr:hover::before {
+      opacity: 1
+    }
+
+    .sico {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: transform .3s
+    }
+
+    .sr:hover .sico {
+      transform: rotate(-8deg) scale(1.1)
+    }
+
+    .sinf {
+      flex: 1
+    }
+
+    .spl {
+      font-size: .66rem;
+      color: var(--muted);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .shn {
+      font-size: .9rem;
+      color: var(--text);
+      font-weight: 600;
+      margin-top: .1rem;
+      transition: color .25s
+    }
+
+    .sr:hover .shn {
+      color: var(--accent)
+    }
+
+    .sar {
+      color: var(--dim);
+      font-size: 1rem;
+      transition: color .25s, transform .25s
+    }
+
+    .sr:hover .sar {
+      color: var(--accent);
+      transform: translateX(4px)
+    }
+
+    /* ══ FOOTER ════════════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .ftin {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 3rem 2rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem
+    }
+
+    .flogo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--accent);
+      font-weight: 700;
+      display: block;
+      margin-bottom: .7rem
+    }
+
+    .fblurb {
+      font-size: .73rem;
+      color: var(--dim);
+      line-height: 1.7;
+      max-width: 240px
+    }
+
+    .fct {
+      font-size: .6rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem
+    }
+
+    .fls {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem
+    }
+
+    .fls a {
+      font-size: .73rem;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color .25s, letter-spacing .25s
+    }
+
+    .fls a:hover {
+      color: var(--accent);
+      letter-spacing: .8px
+    }
+
+    .fbot {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.2rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .fcp {
+      font-size: .66rem;
+      color: var(--dim);
+      letter-spacing: .5px
+    }
+
+    .fst {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .66rem;
+      color: var(--green);
+      letter-spacing: .5px
+    }
+
+    .fst::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s ease infinite
+    }
+
+    /* ══ RESPONSIVE ═══════════════════════════════ */
+    @media(max-width:900px) {
+
+      .hwrap,
+      .agrid,
+      .cgrid,
+      .xmid {
+        grid-template-columns: 1fr
+      }
+
+      .hip {
+        display: none
+      }
+
+      .xbl {
+        border-right: none;
+        border-bottom: 1px solid var(--border)
+      }
+
+      .mgrid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:768px) {
+      nav.main {
+        padding: 1rem 1.5rem
+      }
+
+      .nlinks {
+        display: none
+      }
+
+      .nbg {
+        display: flex
+      }
+
+      #home {
+        padding: 0 1.5rem
+      }
+
+      section {
+        padding: 4rem 1.5rem
+      }
+
+      #skills,
+      #experience,
+      #contact {
+        padding: 4rem 1.5rem
+      }
+
+      h1 {
+        font-size: 2.6rem
+      }
+
+      .skb {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .skt.xw,
+      .skt.w {
+        grid-column: span 2
+      }
+
+      .edsteps {
+        flex-direction: column;
+        gap: 2rem
+      }
+
+      .edsteps::before {
+        display: none
+      }
+
+      .eds {
+        padding-top: 0;
+        padding-left: 2.5rem;
+        padding-right: 0
+      }
+
+      .edd {
+        top: 0;
+        left: 0
+      }
+
+      .csts {
+        flex-direction: column
+      }
+
+      .ftin {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2rem 1.5rem 1.5rem
+      }
+
+      .fbot {
+        flex-direction: column;
+        gap: .6rem;
+        padding: 1rem 1.5rem
+      }
+
+      .xmid {
+        grid-template-columns: 1fr
+      }
+
+      .xbl {
+        border-right: none;
+        border-bottom: 1px solid var(--border)
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="sb"></div>
+  <a href="#home" id="bt">↑</a>
+  <div id="cd"></div>
+  <div id="cr"></div>
+  <div id="cl"></div>
+
+  <nav class="main">
+    <a href="#home" class="nlogo">LAKSHAY</a>
+    <ul class="nlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nbg" id="nbg"><span></span><span></span><span></span></button>
+  </nav>
+  <nav class="ndw" id="ndw">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+    <a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hgrid"></div>
+    <div class="hg1"></div>
+    <div class="hg2"></div>
+    <div class="horb"
+      style="width:6px;height:6px;background:var(--accent);top:35%;left:74%;--tx:80px;--ty:-120px;animation-duration:6s;">
+    </div>
+    <div class="horb"
+      style="width:4px;height:4px;background:var(--accent2);top:60%;left:82%;--tx:-60px;--ty:-180px;animation-duration:8s;animation-delay:1.5s;">
+    </div>
+    <div class="horb"
+      style="width:7px;height:7px;background:var(--green);top:22%;left:68%;--tx:40px;--ty:90px;animation-duration:10s;animation-delay:3s;">
+    </div>
+
+    <div class="hwrap">
+      <div class="hcont">
+        <div class="htag">Open to Opportunities · India</div>
+        <h1 data-text="Lakshay Singh Bhadoriya">Lakshay<br /><span class="aname">Singh Bhadoriya</span></h1>
+        <p class="hrole"><span class="twp">$ </span><span class="twt" id="twt"></span><span class="twc"></span></p>
+        <p class="hdesc">Turning raw data into actionable insights using SQL, Python, and Power BI.
+          Built end-to-end analytics projects involving data cleaning, ETL pipelines, and dashboarding to support
+          business decision-making.</p>
+        <div class="hchips">
+          <span class="hchip"><span class="cdot"></span>SQL</span>
+          <span class="hchip"><span class="cdot"></span>Python</span>
+          <span class="hchip"><span class="cdot"></span>Power BI</span>
+          <span class="hchip"><span class="cdot"></span>PySpark</span>
+          <span class="hchip"><span class="cdot"></span>Azure</span>
+          <span class="hchip"><span class="cdot"></span>Data Analysis</span>
+        </div>
+        <div class="hacts">
+          <button class="btn btn-p" id="openResume">View Resume</button>
+          <a href="#contact" class="btn btn-o">Get in Touch</a>
+        </div>
+      </div>
+
+      <!-- IMAGE PANEL -->
+      <div class="hip">
+        <div class="hiw" id="hiw">
+          <!-- Main profile photo: B&W by default -->
+          <img src="dashboards/Myimg(BW).png" alt="Lakshay Singh Bhadoriya"
+            style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block">
+          <!-- Hover lens: reveals colour photo under cursor -->
+          <div class="hlens" id="hlens">
+            <!-- The color image is the same size as .hiw so it aligns perfectly -->
+            <img src="dashboards/Myimg(Color).png" id="hi2" alt=""
+              style="position:absolute;width:280px;height:340px;object-fit:cover;display:block">
+          </div>
+          <div class="hring"></div>
+        </div>
+        <div class="hbadge">📊 Data Analyst</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- RESUME MODAL -->
+  <div id="rmod">
+    <div class="rbox">
+      <div class="rhd">
+        <div class="rhd-left">
+          <div class="rnum">Resume</div>
+          <div class="rtit">Lakshay Singh Bhadoriya</div>
+        </div>
+        <div class="rhd-right">
+          <a href="Lakshay's Resume.pdf" download="Lakshay_Singh_Bhadoriya_Resume.pdf" class="rdl">⬇ Download PDF</a>
+          <button class="rcl" id="closeResume">✕</button>
+        </div>
+      </div>
+      <iframe class="rifr" src="Lakshay's Resume.pdf" title="Lakshay Singh Bhadoriya Resume"></iframe>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="slbl">01 · About</div>
+    <h2>Data-Driven by Design</h2>
+    <div class="div"></div>
+    <div class="agrid">
+
+      <div class="atxt fi">
+        <p>
+          I'm a <strong>Computer Science student</strong> at ABES Institute of Technology with a strong focus on
+          <strong>Data Analytics and Data Engineering</strong>, building systems that transform raw data into meaningful
+          business insights.
+        </p>
+
+        <p>
+          I work extensively with <strong>SQL, Python, and Power BI</strong> to perform data cleaning, transformation,
+          exploratory analysis, and dashboard development. I've built end-to-end projects using real-world
+          datasets—vendor financials,
+          restaurant analytics, and HR attendance data.
+        </p>
+
+        <p>
+          My strength lies in solving <strong>messy and unstructured data problems</strong>—where efficient querying,
+          smart aggregation, and clear visualization convert complexity into actionable insights.
+        </p>
+
+        <p>
+          Currently, I am actively seeking opportunities in
+          <strong>Data Analytics, Business Intelligence, and Entry-level Data Engineering</strong> roles where I can
+          contribute and grow.
+        </p>
+
+      </div>
+
+      <div class="astats fi">
+
+        <div class="abc">
+          <span class="acor">Stack</span>
+          <span class="abig">SQL + Python</span>
+          <p class="asub">Core stack for data extraction, transformation, and analysis.</p>
+        </div>
+
+        <div class="abc">
+          <span class="acor">BI Tool</span>
+          <span class="abig">Power BI</span>
+          <p class="asub">Building KPI dashboards and interactive business reports.</p>
+        </div>
+
+        <div class="abc">
+          <span class="acor">Cloud</span>
+          <span class="abig">Azure</span>
+          <p class="asub">Cloud-based ETL using Data Factory, Blob Storage, and Azure SQL.</p>
+        </div>
+
+        <div class="abc">
+          <span class="acor">XP</span>
+          <span class="abig">6 Months</span>
+          <p class="asub">Data Engineer Intern experience (Delhi).</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="sep dk"></div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="inner">
+      <div class="slbl">02 · Skills</div>
+      <h2>Technical Toolkit</h2>
+      <div class="div"></div>
+      <div class="skb">
+        <div class="skt at xw fi">
+          <div>
+            <div class="skn">SQL</div>
+            <div class="skd">Data cleaning, complex joins, aggregations, and querying large relational datasets. The
+              backbone of every project I've shipped.</div>
+          </div><span class="skg g">Core Skill</span><span class="ske"><img src="logos/icons8-sql-48.png"
+              alt="SQL"></span>
+        </div>
+        <div class="skt bt w fi">
+          <div>
+            <div class="skn">Python</div>
+            <div class="skd">Pandas & NumPy for EDA, transformation, and statistical analysis.</div>
+          </div><span class="skg b">Core Skill</span><span class="ske"><img src="logos/Python Icon.png"
+              alt="Python"></span>
+        </div>
+        <div class="skt w fi">
+          <div>
+            <div class="skn">Power BI</div>
+            <div class="skd">Dashboard design, DAX, data modeling & Power BI Service.</div>
+          </div><span class="skg g">Core Skill</span><span class="ske"><img src="logos/icons8-power-bi-2021-48.png"
+              alt="Power BI"></span>
+        </div>
+        <div class="skt gt fi">
+          <div>
+            <div class="skn">PySpark</div>
+            <div class="skd">Large-scale ETL & distributed DataFrames.</div>
+          </div><span class="skg gr">Big Data</span><span class="ske"><img src="logos/apache-spark-seeklogo.png"
+              alt="PySpark"></span>
+        </div>
+        <div class="skt bt fi">
+          <div>
+            <div class="skn">Azure</div>
+            <div class="skd">ADF, Azure SQL & Blob Storage for cloud pipelines.</div>
+          </div><span class="skg b">Cloud</span><span class="ske"><img src="logos/Azure-A.png" alt="Azure"></span>
+        </div>
+        <div class="skt fi">
+          <div>
+            <div class="skn">Databricks</div>
+            <div class="skd">Collaborative distributed analytics.</div>
+          </div><span class="skg b">Cloud</span><span class="ske"><img src="logos/Azure-Databricks.png"
+              alt="Databricks"></span>
+        </div>
+        <div class="skt fi">
+          <div>
+            <div class="skn">Excel</div>
+            <div class="skd">Advanced formulas, pivot tables & validation.</div>
+          </div><span class="skg g">Proficient</span><span class="ske"><img src="logos/Excel.png" alt="Excel"></span>
+        </div>
+        <div class="skt at xw fi">
+          <div>
+            <div class="skn">ETL & EDA</div>
+            <div class="skd">End-to-end pipeline design, exploratory analysis, trend reporting & automation across all
+              project domains.</div>
+          </div><span class="skg g">Techniques</span><span class="ske"><span class="ske-svg">🔁</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep dk"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="phead fi">
+      <div class="slbl">03 · Projects</div>
+      <h2>Selected Work</h2>
+      <div class="div"></div>
+      <p class="phint">← → NAVIGATE · HOVER TO PAUSE · CLICK TO EXPAND</p>
+    </div>
+    <div class="cwrap" id="cwrap">
+      <div class="ctrack" id="ctrack">
+        <div class="pc" data-idx="0">
+          <div class="pnum">01 ·</div>
+          <div class="ptit">Vendor Performance Analytics</div>
+          <div class="ptags"><span class="ptag">SQL</span><span class="ptag">PySpark</span><span class="ptag">Power
+              BI</span></div>
+          <div class="pdesc">Analyzed vendor data to uncover $130M+ profit and $79M+ idle inventory using SQL, PySpark,
+            and Power BI.</div>
+          <div class="pmet">$130M+</div>
+          <span class="pcta">View details</span>
+          <div class="pc-glow"></div>
+        </div>
+        <div class="pc" data-idx="1">
+          <div class="pnum">02 ·</div>
+          <div class="ptit">Zomato Restaurant & Delivery Analytics</div>
+          <div class="ptags"><span class="ptag">SQL</span><span class="ptag">Python</span><span class="ptag">Power
+              BI</span></div>
+          <div class="pdesc">Analyzed 9,500+ restaurants across 140+ cities to uncover delivery trends, customer
+            behavior, and cuisine demand patterns.</div>
+          <div class="pmet">9,500+</div>
+          <span class="pcta">View details</span>
+          <div class="pc-glow"></div>
+        </div>
+        <div class="pc" data-idx="2">
+          <div class="pnum">03 ·</div>
+          <div class="ptit">HR Data Analytics Dashboard</div>
+          <div class="ptags"><span class="ptag">Power BI</span><span class="ptag">Azure ADF</span><span
+              class="ptag">Python</span></div>
+          <div class="pdesc">Automated HR reporting for 1,500+ employees, reducing manual effort by 70% using Azure Data
+            Factory and Power BI.</div>
+          <div class="pmet">70% saved</div>
+          <span class="pcta">View details</span>
+          <div class="pc-glow"></div>
+        </div>
+      </div>
+    </div>
+    <div class="cctrl fi">
+      <div class="cbtns"><button class="cbtn" id="cL">←</button><button class="cbtn" id="cR">→</button></div>
+      <div class="cdots" id="cdots">
+        <div class="cdot on" data-di="0"></div>
+        <div class="cdot" data-di="1"></div>
+        <div class="cdot" data-di="2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODALS -->
+  <div class="mover" id="mover">
+    <div class="mbox" id="mbox">
+      <div class="mc a" id="mc0">
+        <div class="mhd"><button class="mclose">✕</button>
+          <div class="mnum">01 · Data Analytics</div>
+          <div class="mtit">Vendor Performance Analytics</div>
+          <div class="mtools"><span class="mb">SQL</span><span class="mb">PySpark</span><span class="mb">Power
+              BI</span><span class="mb">Excel</span></div>
+        </div>
+        <div class="mbody">
+          <div class="mmets">
+            <div class="mm"><span class="mv">$130M+</span><span class="ml">Gross Profit</span></div>
+            <div class="mm"><span class="mv">28.8%</span><span class="ml">Margin</span></div>
+            <div class="mm"><span class="mv">$79M+</span><span class="ml">Unsold Inventory</span></div>
+          </div>
+          <div class="mgrid">
+            <div class="mbl">
+              <div class="mblbl">Problem</div>
+              <div class="mbtxt">Vendor purchase and sales data existed in fragmented and unprocessed formats, making it
+                difficult to track profitability, identify inventory inefficiencies, and evaluate supplier performance
+                effectively.</div>
+            </div>
+            <div class="mbl">
+              <div class="mblbl">Approach</div>
+              <div class="mbtxt">Cleaned and transformed raw datasets using SQL for querying and PySpark for large-scale
+                ETL processing. Built a structured data model and developed interactive Power BI dashboards to analyze
+                vendor performance across products and time periods.</div>
+            </div>
+            <div class="mbl">
+              <div class="mblbl">Key Insights</div>
+              <div class="mbtxt">Identified $130M+ in gross profit with a 28.8% margin, while uncovering $79M+ in unsold
+                inventory—highlighting significant capital inefficiency within the supply chain.</div>
+            </div>
+            <div class="mbl">
+              <div class="mblbl">Impact</div>
+              <div class="mbtxt">Delivered an executive-ready dashboard enabling vendor-level profitability tracking,
+                inventory optimization, and data-driven procurement decisions.</div>
+            </div>
+          </div>
+          <img src="dashboards/DASHBOARD(vendor).png" alt="Vendor Performance Analytics Dashboard"
+            style="width:100%;border-radius:10px;border:1px solid var(--border);display:block">
+        </div>
+      </div>
+      <div class="mc" id="mc1">
+        <div class="mhd"><button class="mclose">✕</button>
+          <div class="mnum">02 · Data Analytics</div>
+          <div class="mtit">Zomato Restaurant & Delivery Analytics</div>
+          <div class="mtools"><span class="mb">SQL</span><span class="mb">Python</span><span class="mb">Power
+              BI</span><span class="mb">Excel</span></div>
+        </div>
+        <div class="mbody">
+          <div class="mmets">
+            <div class="mm"><span class="mv">9,500+</span><span class="ml">Restaurants</span></div>
+            <div class="mm"><span class="mv">140+</span><span class="ml">Cities</span></div>
+            <div class="mm"><span class="mv">1M+</span><span class="ml">Customer Votes</span></div>
+          </div>
+          <div class="mgrid">
+            <div class="mbl">
+              <div class="mblbl">Problem</div>
+              <div class="mbtxt">Large-scale restaurant data across multiple cities was fragmented and inconsistent,
+                making it difficult to identify factors influencing customer ratings, delivery adoption, and cuisine
+                demand.</div>
+            </div>
+            <div class="mbl">
+              <div class="mblbl">Approach</div>
+              <div class="mbtxt">Cleaned and standardized data for 9,500+ restaurants across 140+ cities using SQL joins
+                and aggregations. Performed exploratory data analysis using Python (Pandas) to detect patterns. Built
+                multi-page Power BI dashboards to visualize delivery trends, city-level performance, and cuisine
+                insights.</div>
+            </div>
+            <div class="mbl">
+              <div class="mblbl">Key Insights</div>
+              <div class="mbtxt">Identified strong correlations between online delivery availability and higher customer
+                ratings. Discovered high-demand cuisine categories and underperforming city clusters with low delivery
+                adoption.</div>
+            </div>
+            <div class="mbl">
+              <div class="mblbl">Impact</div>
+              <div class="mbtxt">Developed an interactive dashboard tracking 1M+ customer votes, enabling data-driven
+                decisions for delivery expansion, city-level strategy, and cuisine promotion.</div>
+            </div>
+          </div>
+          <img src="dashboards/DASHBOARD(zomato).png" alt="Zomato Restaurant & Delivery Analytics Dashboard"
+            style="width:100%;border-radius:10px;border:1px solid var(--border);display:block">
+        </div>
+      </div>
+      <div class="mc" id="mc2">
+        <div class="mhd"><button class="mclose">✕</button>
+          <div class="mnum">03 · Data Engineering + Analytics</div>
+          <div class="mtit">HR Data Analytics Dashboard</div>
+          <div class="mtools"><span class="mb">Power BI</span><span class="mb">Excel</span><span
+              class="mb">Python</span><span class="mb">SQL</span><span class="mb">Azure ADF</span></div>
+        </div>
+        <div class="mbody">
+          <div class="mmets">
+            <div class="mm"><span class="mv">1,500+</span><span class="ml">Employee Records</span></div>
+            <div class="mm"><span class="mv">70%</span><span class="ml">Effort Reduced</span></div>
+            <div class="mm"><span class="mv">Azure ADF</span><span class="ml">ETL Platform</span></div>
+          </div>
+          <div class="mgrid">
+            <div class="mbl">
+              <div class="mblbl">Problem</div>
+              <div class="mbtxt">Built automated ETL pipelines using Azure Data Factory to ingest and structure 1,500+
+                employee records. Applied SQL and Python for data transformation and validation. Designed an interactive
+                Power BI dashboard with scheduled refresh for real-time reporting.</div>
+            </div>
+            <div class="mbl">
+              <div class="mblbl">Approach</div>
+              <div class="mbtxt">Built automated ETL pipelines using Azure Data Factory to ingest and structure 1,500+
+                employee records. Applied SQL and Python for data transformation and validation. Designed an interactive
+                Power BI dashboard with scheduled refresh for real-time reporting.</div>
+            </div>
+            <div class="mbl">
+              <div class="mblbl">Key Insights</div>
+              <div class="mbtxt">Identified patterns in employee attendance, WFH behavior, and leave distribution across
+                departments. Detected anomalies and trends that helped highlight workforce inefficiencies and engagement
+                patterns.</div>
+            </div>
+            <div class="mbl">
+              <div class="mblbl">Impact</div>
+              <div class="mbtxt">Reduced manual reporting effort by approximately 70%, enabling HR teams to focus on
+                strategic tasks while improving data accuracy and reporting consistency.</div>
+            </div>
+          </div>
+          <img src="dashboards/DASHBOARD(hr analytics).png" alt="HR Data Analytics Dashboard"
+            style="width:100%;border-radius:10px;border:1px solid var(--border);display:block">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="inner">
+      <div class="slbl">04 · Experience</div>
+      <h2>Work History</h2>
+      <div class="div"></div>
+      <div class="xcard fi">
+        <div class="xtop">
+          <div>
+            <div class="xbdg">Internship · Completed</div>
+            <div class="xrole">Data Engineer Intern</div>
+            <div class="xco"><strong>Boolean Microsystems Pvt. Ltd.</strong> · Delhi, India</div>
+          </div>
+          <div class="xdb"><span class="xdt">Jun 2025 – Dec 2025</span><span class="xdr">6 months</span></div>
+        </div>
+        <div class="xmid">
+          <div class="xbl">
+            <div class="xcl">Responsibilities</div>
+            <ul class="xul">
+              <li>Developed and optimized complex SQL queries (joins, aggregations, subqueries) to clean, validate, and
+                transform large datasets for analytics pipelines.</li>
+
+              <li>Built analysis-ready datasets from raw data sources, enabling KPI dashboard development and
+                data-driven decision-making across teams.</li>
+
+              <li>Implemented ETL workflows and data validation checks, improving data accuracy and reducing manual data
+                correction efforts.</li>
+
+              <li>Collaborated on end-to-end data workflows—from data extraction to dashboard delivery—aligning outputs
+                with stakeholder reporting requirements.</li>
+            </ul>
+          </div>
+          <div class="xsl">
+            <div class="xcl">Skills Applied</div>
+            <div class="xtags"><span class="xtag">SQL</span><span class="xtag">Python</span><span class="xtag">Power
+                BI</span><span class="xtag">ETL Pipelines</span><span class="xtag">Data Validation</span><span
+                class="xtag">KPI Dashboards</span><span class="xtag">Data Cleaning</span><span class="xtag">Reporting
+                Automation</span><span class="xtag">Pandas</span></div>
+          </div>
+        </div>
+        <div class="xach">
+          <div class="xa">
+            <span class="xai">⚡</span>
+            <span class="xat">
+              Reduced reporting cycle time through <strong>automated ETL workflows</strong>
+            </span>
+          </div>
+
+          <div class="xa">
+            <span class="xai">📊</span>
+            <span class="xat">
+              Delivered <strong>analysis-ready datasets</strong> powering multiple KPI dashboards
+            </span>
+          </div>
+
+          <div class="xa">
+            <span class="xai">🎯</span>
+            <span class="xat">
+              Improved <strong>data accuracy and reliability</strong> using structured validation processes
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep dk"></div>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="slbl">05 · Education</div>
+    <h2>Academic Background</h2>
+    <div class="div"></div>
+
+    <div class="edsteps fi">
+
+      <!-- BTECH -->
+      <div class="eds">
+        <div class="edd"></div>
+        <div class="edyr">2022 – 2026</div>
+        <div class="edtt">B.Tech – Computer Science & Engineering</div>
+        <div class="edsc">ABES Institute of Technology, AKTU · Ghaziabad</div>
+        <div class="edgr">CGPA: 7.63</div>
+        <div class="edsc">
+          Relevant Coursework: Data Structures, Database Management Systems, Data Analytics, Cloud Computing
+        </div>
+      </div>
+
+      <!-- CLASS 12 -->
+      <div class="eds">
+        <div class="edd"></div>
+        <div class="edyr">2022 · Class XII</div>
+        <div class="edtt">Senior Secondary (CBSE)</div>
+        <div class="edsc">Fr. Agnel School</div>
+        <div class="edgr">Score: 84.6%</div>
+      </div>
+
+      <!-- CLASS 10 -->
+      <div class="eds">
+        <div class="edd"></div>
+        <div class="edyr">2020 · Class X</div>
+        <div class="edtt">Secondary (CBSE)</div>
+        <div class="edsc">Fr. Agnel School</div>
+        <div class="edgr">Score: 85%</div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:4rem">
+      <div class="slbl">06 · Certifications</div>
+      <h2>Credentials</h2>
+      <div class="div"></div>
+
+      <!-- OPTIONAL LINE (HIGH IMPACT) -->
+      <p style="opacity:0.7; margin-bottom:1.5rem;">
+        Certifications focused on data analytics, cloud technologies, and business intelligence tools
+      </p>
+
+      <div class="csts">
+
+        <!-- ORACLE -->
+        <div class="cst fi">
+          <div class="cico">🏛️</div>
+          <div class="cnm">Oracle Cloud Infrastructure – Data Science Professional</div>
+          <div class="cis">Oracle · Credential ID: 1Z0-1110-25</div>
+          <div class="edsc">
+            Focused on cloud-based data processing, machine learning workflows, and scalable data solutions.
+          </div>
+          <div class="csl">✦</div>
+        </div>
+
+        <!-- POWER BI -->
+        <div class="cst fi">
+          <div class="cico">📊</div>
+          <div class="cnm">Power BI for Business Intelligence</div>
+          <div class="cis">Coursera</div>
+          <div class="edsc">
+            Covered dashboard design, DAX measures, data modeling, and business reporting techniques.
+          </div>
+          <div class="csl">✦</div>
+        </div>
+
+        <!-- SQL PYTHON -->
+        <div class="cst fi">
+          <div class="cico">💻</div>
+          <div class="cnm">SQL (Intermediate) · Python (Basic)</div>
+          <div class="cis">HackerRank</div>
+          <div class="edsc">
+            Validated skills in querying, data manipulation, and problem-solving using SQL and Python.
+          </div>
+          <div class="csl">✦</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="inner">
+      <div class="slbl">07 · Contact</div>
+      <h2>Let's Connect</h2>
+      <div class="div"></div>
+
+      <p style="opacity:0.7; margin-bottom:1.5rem; max-width:600px;">
+        I'm actively seeking entry-level opportunities in Data Analytics and Data Engineering.
+        Feel free to reach out for collaborations, projects, or full-time roles.
+      </p>
+
+      <div class="cgrid">
+        <div class="cterm fi">
+          <div class="tbar">
+            <span class="td tr"></span>
+            <span class="td ty"></span>
+            <span class="td tg"></span>
+            <span class="ttl">lakshay@portfolio ~ %</span>
+          </div>
+
+          <div class="tbody">
+            <div class="tl">
+              <span class="tp">$</span><span class="tc">whoami</span>
+            </div>
+            <div class="tl">
+              <span class="to">→</span><span class="tv">Lakshay Singh Bhadoriya</span>
+            </div>
+
+            <div class="tl" style="margin-top:.4rem">
+              <span class="tp">$</span><span class="tc">cat</span><span class="ts">status.json</span>
+            </div>
+
+            <div class="tl"><span class="to">{</span></div>
+
+            <div class="tl" style="padding-left:1.4rem">
+              <span class="tk">"availability"</span><span class="to">:</span>
+              <span class="tv">"Open to opportunities"</span><span class="to">,</span>
+            </div>
+
+            <div class="tl" style="padding-left:1.4rem">
+              <span class="tk">"roles"</span><span class="to">:</span>
+              <span class="ts">["Data Analyst","Business Intelligence","Data Engineer"]</span><span class="to">,</span>
+            </div>
+
+            <div class="tl" style="padding-left:1.4rem">
+              <span class="tk">"location"</span><span class="to">:</span>
+              <span class="tv">"India"</span><span class="to">,</span>
+            </div>
+
+            <div class="tl" style="padding-left:1.4rem">
+              <span class="tk">"focus"</span><span class="to">:</span>
+              <span class="tv">"Data Analytics | ETL Pipelines | Dashboarding"</span><span class="to">,</span>
+            </div>
+
+            <div class="tl" style="padding-left:1.4rem">
+              <span class="tk">"response_time"</span><span class="to">:</span>
+              <span class="tv">"Within 24 hours"</span>
+            </div>
+
+            <div class="tl"><span class="to">}</span></div>
+
+            <div class="tl" style="margin-top:.4rem">
+              <span class="tp">$</span><span class="tc">echo</span>
+              <span class="tv">"Let's build something impactful with data 🚀"</span>
+            </div>
+
+            <div class="tl">
+              <span class="tp">$</span><span class="tcur"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="csoc fi">
+
+          <!-- EMAIL -->
+          <a href="mailto:lakshaysingh6255@gmail.com" class="sr">
+            <div class="sico" style="background:rgba(232,169,77,.1);border:1px solid rgba(232,169,77,.2)">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--accent)">
+                <path
+                  d="M2.4 7.2L12 13.2l9.6-6c0-1.32-.96-2.4-2.4-2.4H4.8C3.36 4.8 2.4 5.88 2.4 7.2zm0 2.4v9.6C2.4 20.52 3.36 21.6 4.8 21.6h14.4c1.44 0 2.4-1.08 2.4-2.4V9.6l-9.6 6-9.6-6z" />
+              </svg>
+            </div>
+            <div class="sinf">
+              <div class="spl">Email</div>
+              <div class="shn">lakshaysingh6255@gmail.com</div>
+            </div>
+            <span class="sar">→</span>
+          </a>
+
+          <!-- LINKEDIN -->
+          <a href="https://linkedin.com/in/lakshaysinghbhadoriya" target="_blank" class="sr">
+            <div class="sico" style="background:rgba(77,157,232,.1);border:1px solid rgba(77,157,232,.2)">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="#0A66C2">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </div>
+            <div class="sinf">
+              <div class="spl">LinkedIn</div>
+              <div class="shn">Lakshay Singh Bhadoriya (View Profile)</div>
+            </div>
+            <span class="sar">→</span>
+          </a>
+
+          <!-- GITHUB -->
+          <a href="https://github.com/LakshaySingh2298" target="_blank" class="sr">
+            <div class="sico" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffffff">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+            </div>
+            <div class="sinf">
+              <div class="spl">GitHub</div>
+              <div class="shn">LakshaySingh2298 (Projects & Code)</div>
+            </div>
+            <span class="sar">→</span>
+          </a>
+
+          <!-- PHONE -->
+          <a href="tel:+919717206255" class="sr">
+            <div class="sico" style="background:rgba(77,203,168,.1);border:1px solid rgba(77,203,168,.2)">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--green)">
+                <path
+                  d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.6 21 3 13.4 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+              </svg>
+            </div>
+            <div class="sinf">
+              <div class="spl">Phone</div>
+              <div class="shn">+91 97172 06255</div>
+            </div>
+            <span class="sar">→</span>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- FOOTER -->
+  <footer>
+    <div class="ftin">
+      <div><span class="flogo">LSB.</span>
+        <p class="fblurb">Data Analyst & Aspiring Data Engineer based in India. Building data-driven solutions one
+          pipeline at a time.</p>
+      </div>
+      <div>
+        <div class="fct">Navigation</div>
+        <div class="fls"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a
+            href="#experience">Experience</a><a href="#education">Education</a></div>
+      </div>
+      <div>
+        <div class="fct">Connect</div>
+        <div class="fls"><a href="mailto:lakshaysingh6255@gmail.com">Email</a><a
+            href="https://linkedin.com/in/lakshaysingh6255" target="_blank">LinkedIn</a><a
+            href="https://github.com/LakshaySingh2298" target="_blank">GitHub</a><a href="tel:+919717206255">Phone</a>
+        </div>
+      </div>
+    </div>
+    <div class="fbot"><span class="fcp">© 2025 Lakshay Singh Bhadoriya · Built with care</span><span
+        class="fst">Available for hire</span></div>
+  </footer>
+
+  <script>
+    /* ══ CURSOR ══════════════════════════════════ */
+    const cd = document.getElementById('cd'), cr = document.getElementById('cr'), cl = document.getElementById('cl');
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my, shown = false;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cd.style.left = mx + 'px'; cd.style.top = my + 'px';
+      cl.style.left = mx + 'px'; cl.style.top = my + 'px';
+      if (!shown) { cd.style.opacity = '1'; cr.style.opacity = '1'; shown = true; }
+    });
+    (function tick() { rx += (mx - rx) * .12; ry += (my - ry) * .12; cr.style.left = rx + 'px'; cr.style.top = ry + 'px'; requestAnimationFrame(tick) })();
+    function setC(state, text) { document.body.classList.remove('ch', 'cl2', 'cs'); if (state) document.body.classList.add(state); if (text) { cl.textContent = text; document.body.classList.add('cs'); } }
+    // Note: cl2 used for link state to avoid naming conflict with element id 'cl'
+    document.querySelectorAll('a,button,.cbtn,.mclose').forEach(el => { el.addEventListener('mouseenter', () => setC('cl2', null)); el.addEventListener('mouseleave', () => setC(null, null)); });
+    document.querySelectorAll('.pc').forEach(el => { el.addEventListener('mouseenter', () => setC('ch', 'Open')); el.addEventListener('mouseleave', () => setC(null, null)); });
+    document.querySelectorAll('.skt').forEach(el => { el.addEventListener('mouseenter', () => setC('ch', 'Skill')); el.addEventListener('mouseleave', () => setC(null, null)); });
+    document.querySelectorAll('.abc').forEach(el => { el.addEventListener('mouseenter', () => setC('ch', null)); el.addEventListener('mouseleave', () => setC(null, null)); });
+    document.querySelectorAll('.cst').forEach(el => { el.addEventListener('mouseenter', () => setC('ch', 'Cert')); el.addEventListener('mouseleave', () => setC(null, null)); });
+    document.querySelectorAll('.sr').forEach(el => { el.addEventListener('mouseenter', () => setC('cl2', 'Connect')); el.addEventListener('mouseleave', () => setC(null, null)); });
+    document.querySelectorAll('h1').forEach(el => { el.addEventListener('mouseenter', () => setC('ch', 'Hey!')); el.addEventListener('mouseleave', () => setC(null, null)); });
+    document.getElementById('bt').addEventListener('mouseenter', () => setC('cl2', 'Top'));
+    document.getElementById('bt').addEventListener('mouseleave', () => setC(null, null));
+    document.addEventListener('mousedown', () => { cd.style.transform = 'translate(-50%,-50%) scale(2.2)'; cd.style.opacity = '.35'; });
+    document.addEventListener('mouseup', () => { cd.style.transform = 'translate(-50%,-50%) scale(1)'; cd.style.opacity = '1'; });
+    // Fix: cursor uses 'cl2' class but CSS uses 'cl' — update CSS class names
+    // Override the CSS ch/cl classes for link state
+    const style = document.createElement('style');
+    style.textContent = 'body.cl2 #cr{width:60px;height:60px;border-color:rgba(77,157,232,.8);background:rgba(77,157,232,.05)}body.cl2 #cd{background:var(--accent2)}';
+    document.head.appendChild(style);
+
+    /* ══ SCROLL ══════════════════════════════════ */
+    const sb = document.getElementById('sb'), bt = document.getElementById('bt');
+    window.addEventListener('scroll', () => {
+      sb.style.width = (window.scrollY / (document.body.scrollHeight - innerHeight) * 100) + '%';
+      bt.classList.toggle('s', window.scrollY > 400);
+    }, { passive: true });
+
+    /* ══ NAV BURGER ══════════════════════════════ */
+    const nbg = document.getElementById('nbg'), ndw = document.getElementById('ndw');
+    nbg.addEventListener('click', () => { const o = ndw.classList.toggle('o'); nbg.classList.toggle('o', o); });
+    ndw.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { ndw.classList.remove('o'); nbg.classList.remove('o'); }));
+
+    /* ══ TYPEWRITER ══════════════════════════════ */
+    const roles = ['Data Analyst', 'Aspiring Data Engineer', 'Power BI Developer', 'SQL Specialist', 'ETL Pipeline Builder'];
+    let ti = 0, tc = 0, del = false;
+    const twEl = document.getElementById('twt');
+    function tw() { const c = roles[ti]; if (!del) { twEl.textContent = c.slice(0, ++tc); if (tc === c.length) { del = true; setTimeout(tw, 1800); return; } } else { twEl.textContent = c.slice(0, --tc); if (tc === 0) { del = false; ti = (ti + 1) % roles.length; } } setTimeout(tw, del ? 45 : 80); }
+    tw();
+
+    /* ══ COUNT-UP ════════════════════════════════ */
+    function cu(el) { const t = +el.dataset.target, p = el.dataset.prefix || '', s = el.dataset.suffix || ''; let c = 0; const inv = setInterval(() => { c = Math.min(c + t / 80, t); el.textContent = p + (t >= 1000 ? (c / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : Math.floor(c)) + s; if (c >= t) clearInterval(inv); }, 16); }
+    new IntersectionObserver(e => { e.forEach(en => { if (en.isIntersecting && !en.target.dataset.done) { en.target.dataset.done = '1'; cu(en.target); } }); }, { threshold: .5 }).observe || (() => { })();
+    const cuObs = new IntersectionObserver(e => { e.forEach(en => { if (en.isIntersecting && !en.target.dataset.done) { en.target.dataset.done = '1'; cu(en.target); } }); }, { threshold: .5 });
+    document.querySelectorAll('.stn[data-target]').forEach(el => cuObs.observe(el));
+
+    /* ══ INFINITE SCROLL CAROUSEL ════════════════════ */
+    (function () {
+      const origCards = [...document.querySelectorAll('.pc')];
+      const track = document.getElementById('ctrack');
+      const wrap = document.getElementById('cwrap');
+      const dotsEl = [...document.querySelectorAll('.cdot')];
+      const N = origCards.length; // 3
+      const GAP = 28;
+      const CARD_W = 320;
+      const SPEED = 2.5;
+      let paused = false;
+
+      // We need 4 sets so that at any scroll position in [setW, 2*setW),
+      // the visible viewport (up to ~1440px wide) always has content on both sides.
+      // setW = 3 * (320+28) = 1044px. Viewport can be up to 1440px.
+      // With 4 sets: track = 4*1044 = 4176px.
+      // Working range [setW=1044, 2*setW=2088): left buffer=1044px, right buffer=2088px — both > 1440 ✓
+      const TOTAL_SETS = 4;
+      const allCards = [...origCards];
+      origCards.forEach((c, i) => c.addEventListener('click', () => openM(i)));
+
+      for (let s = 0; s < TOTAL_SETS - 1; s++) {
+        origCards.forEach((c, i) => {
+          const cl = c.cloneNode(true);
+          cl.removeAttribute('data-idx');
+          cl.addEventListener('click', () => openM(i));
+          track.appendChild(cl);
+          allCards.push(cl);
+        });
+      }
+
+      const unit = CARD_W + GAP; // 348
+      const setW = unit * N;     // 1044 — the period of one repeating set
+      track.style.gap = GAP + 'px';
+
+      // Start at setW so we have one full set of buffer on the left
+      let offset = setW;
+
+      function highlight() {
+        const wrapRect = wrap.getBoundingClientRect();
+        const center = wrapRect.left + wrapRect.width / 2;
+        let best = null, bestD = Infinity;
+        allCards.forEach(card => {
+          const r = card.getBoundingClientRect();
+          const d = Math.abs(r.left + r.width / 2 - center);
+          if (d < bestD) { bestD = d; best = card; }
+        });
+        allCards.forEach(c => c.classList.remove('ctr'));
+        if (best) best.classList.add('ctr');
+        const dotIdx = allCards.indexOf(best) % N;
+        dotsEl.forEach((d, i) => d.classList.toggle('on', i === dotIdx));
+      }
+
+      function tick() {
+        if (!paused) offset += SPEED;
+        // Keep offset in [setW, 2*setW) — seamless because content at both
+        // ends of the range is visually identical (same card order)
+        if (offset >= setW * 2) offset -= setW;
+        if (offset < setW) offset += setW;
+        track.style.transform = 'translateX(-' + offset + 'px)';
+        highlight();
+        requestAnimationFrame(tick);
+      }
+      tick();
+
+      wrap.addEventListener('mouseenter', () => paused = true);
+      wrap.addEventListener('mouseleave', () => paused = false);
+
+      document.getElementById('cL').addEventListener('click', () => {
+        offset -= unit;
+        if (offset < setW) offset += setW;
+      });
+      document.getElementById('cR').addEventListener('click', () => {
+        offset += unit;
+        if (offset >= setW * 2) offset -= setW;
+      });
+      dotsEl.forEach((d, i) => d.addEventListener('click', () => {
+        const ww = wrap.clientWidth;
+        let t = setW + i * unit - (ww / 2 - CARD_W / 2);
+        // Normalize into [setW, 2*setW)
+        while (t >= setW * 2) t -= setW;
+        while (t < setW) t += setW;
+        offset = t;
+      }));
+    })();
+
+    /* ══ MODAL ════════════════════════════════════ */
+    const mover = document.getElementById('mover');
+    function openM(idx) {
+      document.querySelectorAll('.mc').forEach((m, i) => { m.classList.toggle('a', i === idx); });
+      mover.classList.add('o');
+      document.getElementById('mbox').scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+    function closeM() { mover.classList.remove('o'); document.body.style.overflow = ''; }
+    mover.addEventListener('click', e => { if (e.target === mover) closeM(); });
+    document.querySelectorAll('.mclose').forEach(b => b.addEventListener('click', closeM));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+
+    /* ══ HERO IMAGE HOVER LENS ════════════════════ */
+    const hiw = document.getElementById('hiw'), lens = document.getElementById('hlens'), hi2 = document.getElementById('hi2');
+    if (hiw && lens && hi2) {
+      function moveLens(x, y) {
+        // x,y are cursor coords relative to hiw
+        lens.style.left = x + 'px';
+        lens.style.top = y + 'px';
+        // Offset the inner image so the region under the cursor lines up inside the circle
+        // lens is centered via translate(-50%,-50%), so inner img must shift so that
+        // the pixel at (x,y) in the full image appears in the center of the 130px lens
+        hi2.style.left = -(x - 65) + 'px';
+        hi2.style.top = -(y - 65) + 'px';
+      }
+      hiw.addEventListener('mouseenter', e => {
+        const r = hiw.getBoundingClientRect();
+        moveLens(e.clientX - r.left, e.clientY - r.top);
+      });
+      hiw.addEventListener('mousemove', e => {
+        const r = hiw.getBoundingClientRect();
+        moveLens(e.clientX - r.left, e.clientY - r.top);
+      });
+    }
+
+    /* ══ RESUME MODAL ════════════════════════════ */
+    const rmod = document.getElementById('rmod');
+    document.getElementById('openResume').addEventListener('click', () => { rmod.classList.add('o'); document.body.style.overflow = 'hidden'; });
+    document.getElementById('closeResume').addEventListener('click', () => { rmod.classList.remove('o'); document.body.style.overflow = ''; });
+    rmod.addEventListener('click', e => { if (e.target === rmod) { rmod.classList.remove('o'); document.body.style.overflow = ''; } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && rmod.classList.contains('o')) { rmod.classList.remove('o'); document.body.style.overflow = ''; } });
+
+    /* ══ FADE-IN ══════════════════════════════════ */
+    const fiObs = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), i * 80); fiObs.unobserve(e.target); } });
+    }, { threshold: .07 });
+    document.querySelectorAll('.fi').forEach(el => fiObs.observe(el));
+
+    /* ══ ACTIVE NAV ══════════════════════════════ */
+    const navLinks = document.querySelectorAll('.nlinks a');
+    const secs = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let c = ''; secs.forEach(s => { if (window.scrollY >= s.offsetTop - 130) c = s.id; });
+      navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + c ? 'var(--accent)' : ''; });
+    }, { passive: true });
+  </script>
+</body>
+
+</html>
